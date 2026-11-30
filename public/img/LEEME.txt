@@ -1,0 +1,2 @@
+Pon aquí tus fotos, por ejemplo 5-a.jpg, 5-b.jpg.
+En el día úsalas así:  fotos: ["img/5-a.jpg", "img/5-b.jpg"]

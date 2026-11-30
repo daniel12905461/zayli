@@ -1,0 +1,17 @@
+﻿{
+  "name": "para-zayli",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "serve": "npx --yes serve .",
+    "dias": "node generar-dias.mjs"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "three": "^0.187.0",
+    "typescript": "^7.0.2"
+  }
+}

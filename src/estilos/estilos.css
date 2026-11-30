@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/* Colores, fuente y animaciones disponibles como clases: bg-sangre, text-crema, animate-latido, etc. */
+@theme {
+  --color-sangre: #8a0303;
+  --color-bosque: #1f4d2b;
+  --color-hoja: #3aa65d;
+  --color-crema: #faf6f0;
+  --color-vino: #3a0a0a;
+  --font-romance: Georgia, "Times New Roman", serif;
+  --font-caligrafia: "Great Vibes", "Brush Script MT", cursive;
+  --font-carta: "Cormorant Garamond", Georgia, serif;
+
+  --animate-cae: cae linear forwards;
+  --animate-latido: latido 2.2s ease-in-out infinite;
+  --animate-flota: flota 3s ease-in-out infinite;
+  --animate-aparece: aparece 1.4s ease-out both;
+
+  @keyframes aparece {
+    from { opacity: 0; transform: translateY(-14px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes cae {
+    to { transform: translateY(110vh) rotate(540deg); opacity: 0.5; }
+  }
+  @keyframes latido {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+  }
+  @keyframes flota {
+    0%, 100% { transform: translateY(0) rotateY(0); }
+    50% { transform: translateY(-14px) rotateY(20deg); }
+  }
+}
+
+/* Colores que cambian según el tema del día: bg-acento, border-acento, text-suave */
+@theme inline {
+  --color-acento: var(--acento);
+  --color-suave: var(--suave);
+}
+
+/* Temas: se activan con la clase tema-* en <body> */
+@layer base {
+  :root {
+    --fondo1: #8a0303;
+    --fondo2: #4a0000;
+    --fondo3: #120202;
+    --texto: #faf6f0;
+    --suave: #ffd6d6;
+    --acento: #1f4d2b;
+  }
+  body.tema-verde   { --fondo1: #2f7a44; --fondo2: #123a1d; --fondo3: #05150a; --suave: #d6ffe0; --acento: #8a0303; }
+  body.tema-blanco  { --fondo1: #fffaf4; --fondo2: #eadbd2; --fondo3: #cdb2a8; --texto: #3a0a0a; --suave: #8a0303; --acento: #8a0303; }
+  body.tema-navidad { --fondo1: #8a0303; --fondo2: #0f3d1f; --fondo3: #050f08; --suave: #fff3c4; --acento: #c9a227; }
+
+  /* Evita el desplazamiento lateral en celulares */
+  html { overflow-x: clip; }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: hidden;
+    font-family: var(--font-romance);
+    color: var(--texto);
+    perspective: 1200px;
+    background: radial-gradient(ellipse at 30% 20%, var(--fondo1) 0, var(--fondo2) 45%, var(--fondo3) 100%) fixed;
+  }
+  /* brillo verde en la esquina */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(circle at 85% 90%, rgb(31 77 43 / 0.6), transparent 55%);
+    pointer-events: none;
+  }
+}
+
+/* Botón reutilizable */
+@layer components {
+  .btn-rosa {
+    @apply inline-block rounded-full bg-sangre px-6 py-2 text-crema no-underline transition-colors hover:bg-bosque;
+  }
+}
