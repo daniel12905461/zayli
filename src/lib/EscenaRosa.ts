@@ -50,6 +50,9 @@ const DURACION_CORAZON = 5.5;
  */
 const SUBIR_EN_VERTICAL = 5.6;
 
+/** Fuerza del resplandor de la rosa en el celular (en la PC es 0.6). Más alto = más brillo. */
+const BRILLO_MOVIL = 0.9;
+
 /**
  * Crea una superficie curva a partir de una función.
  * s va de -1 a 1 (a lo ancho) y v de 0 a 1 (a lo largo).
@@ -227,7 +230,8 @@ export class EscenaRosa {
   private pidioPermiso = false;
 
   constructor(private readonly opciones: OpcionesEscenaRosa = {}) {
-    this.sencillo = this.movil || (navigator.hardwareConcurrency ?? 4) <= 4;
+    // El resplandor (bloom) ahora también va en el celular; solo se apaga en equipos muy débiles
+    this.sencillo = (navigator.hardwareConcurrency ?? 4) < 4;
   }
 
   /** Crea el lienzo dentro del contenedor y empieza la animación */
@@ -237,7 +241,7 @@ export class EscenaRosa {
     // Menos píxeles = mucho más fluido (en el celular la diferencia casi no se nota)
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, this.movil ? 1 : 1.5));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.15;
+    this.renderer.toneMappingExposure = this.movil ? 1.3 : 1.15;
     this.renderer.domElement.className = "block size-full touch-pan-y";
     contenedor.appendChild(this.renderer.domElement);
 
@@ -327,7 +331,14 @@ export class EscenaRosa {
   private crearRosa(): void {
     // Terciopelo (sheen) solo en computadora; en el celular un material más liviano
     const matPetalo = this.movil
-      ? new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.45 })
+      ? new THREE.MeshStandardMaterial({
+          vertexColors: true,
+          side: THREE.DoubleSide,
+          roughness: 0.4,
+          // luz propia: mantiene la rosa brillante aunque el resplandor se apague por lentitud
+          emissive: new THREE.Color("#ff1a35"),
+          emissiveIntensity: 0.3
+        })
       : new THREE.MeshPhysicalMaterial({
           vertexColors: true,
           side: THREE.DoubleSide,
@@ -517,7 +528,7 @@ export class EscenaRosa {
 
   private crearPostproceso(): void {
     if (this.sencillo) return;
-    const destino = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 2 });
+    const destino = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: this.movil ? 0 : 2 });
     this.composer = new EffectComposer(this.renderer, destino);
     this.composer.addPass(new RenderPass(this.escena, this.camara));
     this.bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.6, 0.55, 0.18);
@@ -688,7 +699,9 @@ export class EscenaRosa {
     this.brillos.rotation.y = t * 0.02;
 
     if (this.bloom) {
-      const objetivo = t - this.corazonDesde < DURACION_CORAZON ? 1.1 : 0.6;
+      // En el celular la pantalla es más pequeña y el brillo se nota menos: se sube un poco
+      const base = this.movil ? BRILLO_MOVIL : 0.6;
+      const objetivo = t - this.corazonDesde < DURACION_CORAZON ? base + 0.5 : base;
       this.bloom.strength += (objetivo - this.bloom.strength) * 0.05;
     }
 
@@ -700,13 +713,14 @@ export class EscenaRosa {
     else this.renderer.render(this.escena, cam);
   };
 
-  /** Si en promedio va a menos de 40 cuadros por segundo, baja la resolución y apaga el brillo */
+  /** Si en promedio va a menos de 28 cuadros por segundo, baja la resolución y apaga el brillo */
   private vigilarFluidez(dt: number, t: number): void {
     if (this.calidadBajada || t < 2) return;
     this.sumaDt += dt;
     this.muestras++;
     if (this.muestras < 90) return;
-    const lento = this.sumaDt / this.muestras > 1 / 40;
+    // 28 y no 40: muchos celulares en ahorro de batería van fijos a 30 cuadros por segundo
+    const lento = this.sumaDt / this.muestras > 1 / 28;
     this.muestras = 0;
     this.sumaDt = 0;
     if (!lento) return;
