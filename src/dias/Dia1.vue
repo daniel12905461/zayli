@@ -27,7 +27,7 @@ const carta = {
   parrafos: [
     "Hoy empieza algo que preparé con mucho cariño: veinticinco días, veinticinco sorpresas, una por cada día que falta para Navidad. Quería que cada mañana tuvieras una razón más para sonreír y que supieras que alguien piensa en ti desde que despierta.",
     "Empiezo con una rosa roja, de ese rojo intenso, color sangre, que tanto te gusta. La elegí porque se parece a lo que siento por ti: es intensa, es sincera y no pasa desapercibida. Las rosas de verdad se marchitan, pero esta la guardé aquí para que dure todo lo que dure lo nuestro, y ojalá sea para siempre.",
-    "Me gusta todo de ti: cómo te ríes cuando algo te causa gracia de verdad, cómo cantas las canciones de Ashley como si fueran tuyas, y hasta cómo se te iluminan los ojos frente a una sopa de maní o un plato de salchipapas. Contigo lo simple se vuelve especial.",
+    "Me gusta todo de ti: cómo te ríes cuando algo te causa gracia de verdad, cómo cantas las canciones, y hasta cómo se te iluminan los ojos frente a unas salchipapas. Contigo lo simple se vuelve especial.",
     "No sé qué nos traerá cada día de este mes, pero sí sé con quién quiero vivirlos. Gracias por elegirme, por tu paciencia y por llenar mi vida de color: rojo como tus rosas, verde como la esperanza y blanco como la paz que me das."
   ],
   despedida: "Con todo mi amor, hoy y siempre,",
