@@ -4,12 +4,14 @@ import BotonVolver from "../componentes/BotonVolver.vue";
 import Fondo3D from "../componentes/Fondo3D.vue";
 
 const revelado = ref(false);
-const musicaActiva = ref(false);
 const foto = "/img/dia-2-recuerdo.jpeg";
 
 function descubrir() {
   revelado.value = true;
-  musicaActiva.value = true;
+}
+
+function volverAAbrir() {
+  revelado.value = false;
 }
 
 document.title = "Día 2 · Un recuerdo";
@@ -26,7 +28,7 @@ document.title = "Día 2 · Un recuerdo";
         <p class="etiqueta">DÍA 2 · ZAYLI</p>
         <div class="sello" aria-hidden="true">Z</div>
         <h1>Hay recuerdos que todavía<br />hacen sonreír de bonito.</h1>
-        <p class="hint">Sube el volumen antes de descubrir esta lluvia</p>
+        <p class="hint">Sube el volumen; si no empieza sola, toca ▶ en el recuerdo</p>
         <button type="button" class="abrir" @click="descubrir">
           <span>Descubrir el recuerdo</span>
           <span aria-hidden="true">✦</span>
@@ -51,7 +53,17 @@ document.title = "Día 2 · Un recuerdo";
           </p>
           <p class="firma">Siempre voy a guardar esa lluvia contigo, Zayli.</p>
 
-          <button type="button" class="volver-descubrir" @click="revelado = false">
+          <div class="musica">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/4EJ7ydW9fSc?autoplay=1&loop=1&playlist=4EJ7ydW9fSc&playsinline=1&controls=1&rel=0"
+              title="Canción para escuchar mientras recuerdas aquella noche"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <button type="button" class="volver-descubrir" @click="volverAAbrir">
             Volver a abrir
           </button>
         </div>
@@ -59,13 +71,6 @@ document.title = "Día 2 · Un recuerdo";
     </section>
   </main>
 
-  <iframe
-    v-if="musicaActiva"
-    class="musica-fondo"
-    src="https://www.youtube-nocookie.com/embed/4EJ7ydW9fSc?autoplay=1&loop=1&playlist=4EJ7ydW9fSc&start=0&controls=0&disablekb=1&fs=0&rel=0"
-    title="Música de fondo del recuerdo"
-    allow="autoplay"
-  ></iframe>
 </template>
 
 <style scoped>
@@ -275,15 +280,21 @@ document.title = "Día 2 · Un recuerdo";
   font-style: italic;
 }
 
-.musica-fondo {
-  position: fixed;
-  width: 1px;
-  height: 1px;
+.musica {
+  width: min(22rem, 100%);
+  height: 12.5rem;
+  margin: 1.4rem auto 0;
+  overflow: hidden;
+  border: 1px solid rgba(241, 218, 177, 0.42);
+  border-radius: 0.65rem;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.24);
+}
+
+.musica iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
   border: 0;
-  opacity: 0;
-  pointer-events: none;
-  left: -10px;
-  bottom: -10px;
 }
 
 .volver-descubrir {
