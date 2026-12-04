@@ -18,7 +18,7 @@ const parrafos = computed(() => (Array.isArray(props.mensaje) ? props.mensaje : 
 
 <template>
   <div
-    class="mt-3 w-[92%] translate-z-30 rounded-[1.1rem] border-4 border-acento bg-crema/95 text-center text-vino shadow-[0_20px_50px_rgba(0,0,0,.5)]"
+    class="mt-3 w-[92%] rounded-[1.1rem] border-4 border-acento bg-crema/95 text-center text-vino shadow-[0_20px_50px_rgba(0,0,0,.5)]"
     :class="grande ? 'max-w-2xl p-6 sm:p-9' : 'max-w-xl p-5 sm:p-7'"
   >
     <p

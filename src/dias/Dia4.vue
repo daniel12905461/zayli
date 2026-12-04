@@ -6,7 +6,6 @@ const dia: DatosDia = {
   numero: 4,
   titulo: "Tu música",
   mensaje: "Hay canciones que suenan y pienso en ti. Esta me hizo pensar en nosotros.",
-  detalle: "🎵 Mi corazón es delicado",
   fotos: [],
   tema: "blanco",
   variante: "anillo",
@@ -31,6 +30,8 @@ const letra = [
 <template>
   <PlantillaDia v-bind="dia">
     <template #extra>
+      <div class="detalle">🎵 Mi corazón es delicado</div>
+
       <section class="musica" aria-label="Canción del día">
         <p class="aviso">Sube el volumen; si no empieza sola, toca ▶ en el reproductor</p>
         <iframe
@@ -51,8 +52,19 @@ const letra = [
 </template>
 
 <style scoped>
+.detalle {
+  margin-top: 1.25rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--acento, #c9a469);
+  color: var(--crema, #fffaf0);
+  font-size: 1rem;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
 .musica {
-  margin-top: 1.5rem;
+  margin-top: 1rem;
   width: min(92%, 28rem);
   text-align: center;
 }
