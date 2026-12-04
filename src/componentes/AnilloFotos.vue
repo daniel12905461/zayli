@@ -29,7 +29,7 @@ onUnmounted(() => anillo?.destruir());
   <div
     v-if="conWebGL"
     ref="contenedor"
-    class="my-2 h-[clamp(16rem,42vh,26rem)] w-full max-w-176 translate-z-10"
+    class="my-2 h-[clamp(11rem,28vh,18rem)] w-full max-w-[32rem] translate-z-10"
   ></div>
   <div v-else class="my-4 flex flex-wrap justify-center gap-2">
     <div

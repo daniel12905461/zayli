@@ -316,48 +316,84 @@ document.title = "Día 2 · Un recuerdo";
 }
 
 @media (max-width: 760px) {
+  .recuerdo {
+    overflow-x: hidden;
+  }
+
   .escena-sorpresa {
-    min-height: calc(100dvh - 5rem);
+    min-height: auto;
+    padding-top: 4.75rem;
   }
 
   .sobre {
-    min-height: 25rem;
+    width: 100%;
+    min-height: 22rem;
+    padding: 3.5rem 1.25rem 2.5rem;
+  }
+
+  .sobre h1 {
+    font-size: clamp(1.9rem, 9vw, 3rem);
+  }
+
+  .abrir {
+    width: 100%;
+    max-width: 18rem;
+    justify-content: center;
   }
 
   .memoria {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
-    padding: 5.5rem 0 2.2rem;
+    gap: 1.25rem;
+    padding: 5rem 0 2.5rem;
   }
 
   .fotografia {
-    width: min(21rem, 82%);
+    width: min(100%, 22rem);
+    transform: rotate(-1deg);
   }
 
   .fotografia img {
-    max-height: 19rem;
+    max-height: 18rem;
   }
 
   .texto {
+    width: 100%;
+    max-width: 100%;
     text-align: center;
     margin: auto;
-    padding: 0 0.5rem;
+    padding: 0 0.25rem;
+  }
+
+  .texto h1 {
+    font-size: clamp(2.2rem, 11vw, 3.6rem);
+    line-height: 0.98;
+    margin-block: 0.8rem 1rem;
   }
 
   .mensaje {
     margin-inline: auto;
+    font-size: 1rem;
   }
 
-  .texto h1 {
-    margin-block: 0.8rem 1rem;
+  .musica {
+    width: 100%;
+    max-width: 22rem;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .cinta {
+    width: 5.5rem;
+    height: 1.4rem;
   }
 
   .cinta-uno {
-    left: -1.3rem;
+    left: -0.8rem;
   }
 
   .cinta-dos {
-    right: -1.2rem;
+    right: -0.8rem;
+    bottom: 2.8rem;
   }
 }
 
