@@ -6,16 +6,15 @@ const dia: DatosDia = {
   numero: 7,
   titulo: "Cómo empezó todo",
   mensaje: [
-    "Escribe aquí cómo se conocieron.",
-    "Cuenta el primer recuerdo que tienes de ella y por qué lo guardas.",
-    "Termina con una frase corta que le haga sonreír."
+    "Recuerdo esa noche del campamento, cuando me declaré y te dije que me gustabas. Todavía recuerdo esas palabras, quizás no exactas, pero decían algo así:",
+    "En mi trabajo\nresolver problemas es lo que hago:\nbuscar la mejor solución,\nla más rápida y eficiente posible.\n\nPero con este problema\ndel corazón\nno pude.\n\nPor eso tuve que sincerarme aquí\ny decirte que me gustas mucho, Zayli."
   ],
   detalle: "💌 Nuestro comienzo",
-  fotos: [], // ej: ["img/7-a.jpg", "img/7-b.jpg"] (fotos en public/img)
-  tema: "rojo", // rojo | verde | blanco | navidad
-  variante: "carta", // anillo (fotos 3D) | carta (solo texto)
-  efecto: ["🌹", "🌿"], // emojis que caen
-  fondo: ["🌹", "🌿"] // emojis flotantes
+  fotos: [],
+  tema: "rojo",
+  variante: "carta",
+  efecto: ["🌹", "🌿"],
+  fondo: ["🌹", "🌿"]
 };
 
 // Aquí puedes agregar lógica propia del día (refs, funciones, Three.js, etc.)

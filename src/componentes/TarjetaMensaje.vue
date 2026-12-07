@@ -24,7 +24,7 @@ const parrafos = computed(() => (Array.isArray(props.mensaje) ? props.mensaje : 
     <p
       v-for="(texto, i) in parrafos"
       :key="i"
-      class="mb-3"
+      class="mb-3 whitespace-pre-line"
       :class="grande ? 'text-[1.15rem] leading-[1.75]' : 'text-[1.05rem] leading-relaxed'"
     >{{ texto }}</p>
     <slot />
