@@ -20,6 +20,7 @@ import TarjetaMensaje from "./TarjetaMensaje.vue";
 const props = withDefaults(defineProps<DatosDia>(), {
   detalle: "",
   enlace: "",
+  mostrarTarjeta: true,
   fotos: () => [],
   tema: "rojo",
   variante: "anillo",
@@ -45,7 +46,13 @@ document.title = `Día ${props.numero} 🌹`;
 
     <AnilloFotos v-if="variante === 'anillo'" :fotos="fotos" :relleno="fondo" :efecto="efecto" />
 
-    <TarjetaMensaje :mensaje="mensaje" :detalle="detalle" :enlace="enlace" :grande="variante === 'carta'">
+    <TarjetaMensaje
+      v-if="mostrarTarjeta"
+      :mensaje="mensaje"
+      :detalle="detalle"
+      :enlace="enlace"
+      :grande="variante === 'carta'"
+    >
       <slot />
     </TarjetaMensaje>
 

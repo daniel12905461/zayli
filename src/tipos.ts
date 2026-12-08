@@ -10,6 +10,8 @@ export interface DatosDia {
   detalle?: string;
   /** Enlace de una canción u otra página */
   enlace?: string;
+  /** Si se muestra la tarjeta del mensaje */
+  mostrarTarjeta?: boolean;
   /** Rutas de fotos dentro de public/, ej "img/5-a.jpg" */
   fotos?: string[];
   tema?: Tema;
